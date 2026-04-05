@@ -1,0 +1,63 @@
+public interface Constants extends ScannerConstants, ParserConstants
+{
+    int EPSILON  = 0;
+    int DOLLAR   = 1;
+
+    int t_line_comment = 2;
+    int t_block_comment = 3;
+    int t_variable = 4;
+    int t_bool = 5;
+    int t_string = 6;
+    int t_short = 7;
+    int t_int = 8;
+    int t_long = 9;
+    int t_float = 10;
+    int t_double = 11;
+    int t_decimal = 12;
+    int t_if = 13;
+    int t_else = 14;
+    int t_while = 15;
+    int t_for = 16;
+    int t_function = 17;
+    int t_print = 18;
+    int t_number = 19;
+    int t_binary_number = 20;
+    int t_hex_number = 21;
+    int t_real_number = 22;
+    int t_char = 23;
+    int t_bit_shift_left = 24;
+    int t_bit_shift_right = 25;
+    int t_bit_and = 26;
+    int t_bit_or = 27;
+    int t_bit_xor = 28;
+    int t_bit_not = 29;
+    int t_and = 30;
+    int t_or = 31;
+    int t_not = 32;
+    int t_greater_than = 33;
+    int t_less_than = 34;
+    int t_greater_equal = 35;
+    int t_less_equal = 36;
+    int t_equality = 37;
+    int t_inequality = 38;
+    int t_equals = 39;
+    int t_addition = 40;
+    int t_subtraction = 41;
+    int t_multiplication = 42;
+    int t_division = 43;
+    int t_open_parentheses = 44;
+    int t_close_parentheses = 45;
+    int t_open_bracket = 46;
+    int t_close_bracket = 47;
+    int t_open_brace = 48;
+    int t_close_brace = 49;
+    int t_comma = 50;
+    int t_colon = 51;
+    int t_dot = 52;
+    int t_eol = 53;
+    int t_default = 54;
+    int t_null = 55;
+    int t_true = 56;
+    int t_false = 57;
+
+}

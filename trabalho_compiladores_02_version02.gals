@@ -1,0 +1,194 @@
+#Options
+GenerateScanner = true
+GenerateParser = true
+Language = Java
+ScannerName = Lexico
+ParserName = Sintatico
+SemanticName = Semantico
+ScannerCaseSensitive = true
+ScannerTable = Full
+Input = String
+Parser = SLR
+#RegularDefinitions
+
+#Tokens
+:[\n\t\r\s]
+
+// comments
+line_comment: [/][/][^\n\r]*
+block_comment: "/*" ([^"*"]|"*"[^/])* "*/"
+
+// reserved keywords
+variable: [a-za-z_][a-za-z0-9_]*
+
+bool = variable : "bool"
+string = variable : "string"
+
+short = variable : "short"
+int = variable : "int"
+long = variable : "long"
+
+float = variable : "float"
+double = variable : "double"
+decimal = variable : "decimal"
+
+if = variable : "if"
+else = variable : "else"
+while = variable : "while"
+for = variable : "for"
+function = variable : "function"
+
+// functions
+print: "print"
+
+// values
+number: [0-9]+
+binary_number: 0b[01]+
+hex_number: 0x[0-9a-fa-f]+
+real_number: [0-9]+\.[0-9]+
+char: '[^']'
+string: \"[^\"]*\"
+
+// bitwise operators
+bit_shift_left: "<<"                   
+bit_shift_right: ">>"                  
+bit_and: "&"                           
+bit_or: "|"                            
+bit_xor: "^"                           
+bit_not: "~"
+
+// boolean operators              
+and: "&&"                             
+or: "||"                            
+not: "!"  
+
+// comparison operators
+greater_than: ">"                     
+less_than: "<"                        
+greater_equal: ">="                    
+less_equal: "<="  
+
+// equality operators 
+equality: "=="    
+inequality: "!="
+
+// math operators
+equals: "="
+addition: "+"
+subtraction: "-"
+multiplication: "*" 
+division: "/"      
+
+// parentheses
+open_parentheses: "("                 
+close_parentheses: ")" 
+
+// brackets               
+open_bracket: "["                     
+close_bracket: "]"  
+
+// braces                  
+open_brace: "{"                       
+close_brace: "}"    
+
+// punctuation                  
+comma: ","                              
+colon: ":"                              
+dot: "."                               
+eol: ";"
+
+default  : "default"
+null     : "null"
+true     : "true"
+false    : "false"
+#NonTerminals
+<program>
+<statement_list>
+<statement>
+<type>
+<conditional_statement>
+<expression>
+<logical_or>
+<logical_and>
+<equality>
+<relational>
+<shift>
+<additive>
+<multiplicative>
+<unary>
+<primary>
+<block>
+#Grammar
+<program> ::= <statement_list>;
+
+<statement_list> ::= 
+      <statement>
+    | <statement_list> <statement>;
+
+<statement> ::= 
+      <type> variable equals <expression> eol #1
+    | print open_parentheses <expression> close_parentheses eol #2
+    | <expression> eol #4
+    | line_comment eol #5
+    | block_comment #6
+    | <conditional_statement>;
+    
+<type> ::= bool | short | int | long | float | double | decimal | string;
+    
+<conditional_statement> ::= 
+  if open_parentheses <expression> close_parentheses <block> 
+  | if open_parentheses <expression> close_parentheses <block> else <block>;
+
+<expression> ::= <logical_or>;
+
+<logical_or> ::= 
+      <logical_or> or <logical_and>
+    | <logical_and>;
+
+<logical_and> ::= 
+      <logical_and> and <equality>
+    | <equality>;
+  
+<equality> ::= 
+      <equality> equality <relational>
+    | <equality> inequality <relational>
+    | <relational>;
+    
+<relational> ::= 
+      <relational> greater_than <shift>
+    | <relational> less_than <shift>
+    | <relational> greater_equal <shift>
+    | <relational> less_equal <shift>
+    | <shift>;
+
+<shift> ::= 
+      <shift> bit_shift_left <additive>
+    | <shift> bit_shift_right <additive>
+    | <additive>;
+    
+<additive> ::= 
+      <additive> addition <multiplicative>
+    | <additive> subtraction <multiplicative>
+    | <multiplicative>;
+    
+<multiplicative> ::= 
+      <multiplicative> multiplication <unary>
+    | <multiplicative> division <unary>
+    | <unary>;  
+  
+<unary> ::= 
+    not <unary>
+  | bit_not <unary>
+  | <primary>;
+
+<primary> ::= 
+      open_parentheses <expression> close_parentheses
+    | number #16
+    | binary_number #17
+    | hex_number #18
+    | real_number #19
+    | char #20
+    | string #21
+    | variable #22;
+    
+<block> ::= open_brace <program> close_brace;
